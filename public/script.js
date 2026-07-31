@@ -616,3 +616,28 @@ function showToast(msg, type) {
 document.querySelector('.modal-overlay').addEventListener('click', function(e) {
   if (e.target === this) this.classList.remove('active');
 });
+
+/* ===== Menú móvil (sidebar deslizante) ===== */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarBackdrop').classList.toggle('show');
+  document.body.classList.toggle('sidebar-locked');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarBackdrop').classList.remove('show');
+  document.body.classList.remove('sidebar-locked');
+}
+
+// Cerrar el menú automáticamente al elegir una sección (solo en móvil)
+document.querySelectorAll('.nav-item').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (window.innerWidth <= 900) closeSidebar();
+  });
+});
+
+// Si la ventana crece a escritorio, aseguramos que el drawer quede reseteado
+window.addEventListener('resize', function () {
+  if (window.innerWidth > 900) closeSidebar();
+});
