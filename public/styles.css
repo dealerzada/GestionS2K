@@ -84,9 +84,51 @@ body {
   z-index: 100;
 }
 
-.sidebar-brand { padding: 24px 20px 18px; border-bottom: 1px solid var(--border); }
+.sidebar-brand { padding: 24px 20px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.sidebar-close {
+  display: none;
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.sidebar-close:hover { color: #fff; border-color: var(--border-hover); }
+
+/* Botón hamburguesa (solo visible en móvil) */
+.menu-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  cursor: pointer;
+  margin-right: 4px;
+}
+.menu-toggle:hover { border-color: var(--border-hover); color: var(--accent); }
+
+/* Fondo oscuro detrás del sidebar cuando está abierto en móvil */
+.sidebar-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(2px);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.sidebar-backdrop.show { display: block; opacity: 1; }
+
+body.sidebar-locked { overflow: hidden; }
 
 .brand-logo {
   width: 40px; height: 40px;
@@ -556,19 +598,79 @@ tr:hover td { background: var(--bg-hover); }
   .dashboard-tables-grid { grid-template-columns: 1fr; }
 }
 
+/* ===== Tablet / móvil: el sidebar pasa a ser un panel deslizante ===== */
+@media(max-width: 900px) {
+  .menu-toggle { display: flex; }
+  .sidebar-close { display: flex; }
+
+  .sidebar {
+    width: 270px;
+    max-width: 82vw;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 40px rgba(0,0,0,0.7);
+    z-index: 150;
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .main { margin-left: 0; }
+
+  .topbar { padding: 0 14px; gap: 10px; }
+  .topbar-title { font-size: 15px; flex-shrink: 0; }
+}
+
 @media(max-width: 768px) {
-  .global-search-wrap { width:34px; }
-  .global-search { width:34px; padding-left:34px; cursor:pointer; }
-  .global-search:focus, .global-search:not(:placeholder-shown) { width:220px; }
+  .global-search-wrap { width:100%; flex: 1; }
+  .global-search { width:100%; }
   .topbar-actions { gap:7px; }
   .logout-btn span { display:none; }
-  .sidebar { width: 100%; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
-  .main { margin-left: 0; }
-  .stats-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .form-grid { grid-template-columns: 1fr; }
   .content { padding: 16px; }
-  .topbar { padding: 0 16px; }
-  .dashboard-banner { height: 220px; }
+  .topbar { padding: 0 14px; }
+  .dashboard-banner { height: 180px; border-radius: var(--radius-md); }
+}
+
+@media(max-width: 560px) {
+  .topbar-title { display: none; }
+  .topbar { height: 56px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-card { padding: 13px; gap: 10px; }
+  .stat-icon-wrapper { width: 32px; height: 32px; }
+  .stat-value { font-size: 20px; }
+  .stat-label { font-size: 11px; }
+  .card { padding: 16px; border-radius: var(--radius-md); }
+  .card-header { flex-wrap: wrap; gap: 8px; }
+  .card-title { font-size: 14px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .content { padding: 12px; }
+  .dashboard-banner { height: 140px; }
+  .dashboard-footer-tag { letter-spacing: 2px; font-size: 10px; }
+
+  /* Tablas: scroll horizontal en vez de romper el layout */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 520px; }
+
+  /* Discord preview: etiquetas arriba del valor para que no se aprieten */
+  .discord-field { flex-direction: column; gap: 2px; }
+  .discord-field-label { min-width: 0; }
+
+  /* Formularios y acciones apiladas */
+  .form-group.full { grid-column: 1 / -1; }
+  #ausenciaForm > div[style*="display:flex"],
+  #idForm > div[style*="display:flex"] { flex-wrap: wrap; }
+
+  .user-role-badge { display: none; }
+
+  /* Login */
+  .login-card { padding: 24px; border-radius: 16px; }
+  .login-card h1 { font-size: 21px; }
+
+  /* Modal a pantalla casi completa en móvil */
+  .modal { max-width: 100%; }
+  .modal-overlay { padding: 12px; }
+
+  .server-log-head, .server-user-item, .server-log-actions { flex-wrap: wrap; }
 }
 /* ===== API / USUARIOS / BITACORAS ===== */
 .user-role-badge{font-size:11px;color:#d9c7ff;border:1px solid rgba(155,89,255,.35);padding:7px 10px;border-radius:9px;background:rgba(155,89,255,.08);white-space:nowrap}
