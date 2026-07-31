@@ -1,0 +1,17 @@
+{
+  "name": "s2k-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "S2K Dashboard con Admin, Usuarios, Bitácoras y rangos/permisos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^13.0.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

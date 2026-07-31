@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S2K Cartel — Gestión Interna</title>
+<link rel="stylesheet" href="styles.css">
+<base target="_blank">
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo"><img src="coronaS2K.png" alt="S2K"></div>
+    <div class="login-kicker">S2K CARTEL</div>
+    <h1>Acceso interno</h1>
+    <p class="login-subtitle">Panel de gestión privada</p>
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <div class="login-field"><label>Usuario</label><input id="loginUser" type="text" placeholder="Usuario" autocomplete="username" required></div>
+      <div class="login-field"><label>Contraseña</label><input id="loginPass" type="password" placeholder="Contraseña" autocomplete="current-password" required></div>
+      <button class="btn btn-primary login-btn" type="submit">ACCEDER AL SISTEMA</button>
+      <div id="loginError" class="login-error"></div>
+    </form>
+    <div class="login-status"><span class="status-dot ok"></span> SISTEMA ONLINE · ACCESO RESTRINGIDO</div>
+  </div>
+</div>
+
+<div class="app" id="appShell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="coronaS2K.png" alt="S2K Logo" class="brand-img">
+        </div>
+        <div class="brand-text">
+          <h1>Cartel S2K</h1>
+          <span>Gestión interna</span>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">PRINCIPAL</div>
+      <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <div class="nav-section">OPERACIONES</div>
+      <button class="nav-item" data-page="ausencias" onclick="showPage('ausencias')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Ausencias
+        <span class="nav-badge" id="badgeAusencias">0</span>
+      </button>
+      <button class="nav-item" data-page="ids" onclick="showPage('ids')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        Registro de IDs
+        <span class="nav-badge" id="badgeIds">0</span>
+      </button>
+      <button class="nav-item" data-page="bitacoras" onclick="showPage('bitacoras')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        Bitácoras
+        <span class="nav-badge" id="badgeLogs">0</span>
+      </button>
+      <button class="nav-item" id="navUsuarios" data-page="usuarios" onclick="showPage('usuarios')" style="display:none">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Usuarios
+      </button>
+      <div class="nav-section">SISTEMA</div>
+      <button class="nav-item" data-page="config" onclick="showPage('config')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.67 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.67a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="webhook-status" id="webhookStatusBox">
+        <span class="status-dot ok" id="statusDot"></span>
+        <div class="status-info">
+          <span class="status-title" id="statusText">Webhooks activos</span>
+          <span class="status-sub">Sistema operativo</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="global-search-wrap">
+        <svg class="global-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="globalSearch" class="global-search" type="search" placeholder="Buscar miembro, ID, Discord..." autocomplete="off">
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" onclick="openModal('configModal')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.67 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.67a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Webhooks
+        </button>
+        <span id="currentUserBadge" class="user-role-badge"></span><button class="btn btn-secondary btn-sm logout-btn" onclick="logout()" title="Cerrar sesión">
+          <span>Salir</span>
+        </button>
+        <div class="user-avatar-small">
+          <img src="7653b724-b41f-4c57-b5b4-b06143f6a2ed.png" alt="User">
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <!-- Banner con la imagen de fondo -->
+        <div class="dashboard-banner">
+          <div class="banner-overlay"></div>
+        </div>
+
+        <!-- Métrica principal en cuadrícula -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Ausencias activas</div>
+              <div class="stat-value" id="dashAusencias">0</div>
+              <div class="stat-change" id="dashAusenciasSub">Registradas</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Miembros registrados</div>
+              <div class="stat-value" id="dashIds">0</div>
+              <div class="stat-change" id="dashIdsSub">IDs en sistema</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Ausencias este mes</div>
+              <div class="stat-value" id="dashMes">0</div>
+              <div class="stat-change" id="dashMesChange">--</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-label">Última actividad</div>
+              <div class="stat-value text-md" id="dashLast">--</div>
+              <div class="stat-change" id="dashLastDetail">Sin registros</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tablas de Actividad en el Dashboard -->
+        <div class="dashboard-tables-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Últimas ausencias
+              </div>
+              <button class="btn-link" onclick="showPage('ausencias')">Ver todas &rsaquo;</button>
+            </div>
+            <div id="dashAusenciasList">
+              <div class="empty-state-small">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <p>No hay ausencias registradas</p>
+                <span>Las ausencias aparecerán aquí</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+                Últimos IDs
+              </div>
+              <button class="btn-link" onclick="showPage('ids')">Ver todas &rsaquo;</button>
+            </div>
+            <div id="dashIdsList">
+              <div class="empty-state-small">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+                <p>No hay IDs registrados</p>
+                <span>Los IDs aparecerán aquí</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-footer-tag">
+          <span>S 2 K &nbsp; &mdash; &nbsp; C A R T E L</span>
+        </div>
+      </div>
+
+      <!-- AUSENCIAS -->
+      <div class="page" id="page-ausencias">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>Registrar ausencia</div>
+          </div>
+          <form id="ausenciaForm" onsubmit="return false">
+            <div class="form-grid">
+              <div class="form-group"><label>Nombre del miembro</label><input type="text" id="aNombre" placeholder="Ej: tfoo, don tonos..." required></div>
+              <div class="form-group">
+                <label>Tipo de ausencia</label>
+                <select id="aTipo"><option value="ausente">Ausente</option><option value="vacaciones">Vacaciones</option><option value="baja">Baja definitiva</option><option value="activo">Regreso / Activo</option></select>
+              </div>
+              <div class="form-group"><label>Fecha de inicio</label><input type="date" id="aInicio" required></div>
+              <div class="form-group"><label>Fecha de regreso (opcional)</label><input type="date" id="aFin"></div>
+              <div class="form-group full"><label>Motivo / Notas</label><textarea id="aMotivo" placeholder="Describe el motivo de la ausencia..."></textarea></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+              <button type="button" class="btn btn-primary" id="btnAusencia" onclick="sendAusencia()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Enviar a Discord
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="resetForm('ausenciaForm')">Limpiar</button>
+            </div>
+          </form>
+          <div class="preview-box">
+            <div class="preview-label">Vista previa del mensaje en Discord</div>
+            <div class="discord-msg" id="previewAusencia">
+              <div class="discord-header"><div class="discord-avatar">S2K</div><div><div class="discord-name">S2K Cartel Bot</div><div class="discord-time">Hoy a las --:--</div></div></div>
+              <div class="discord-embed-title" id="pATitle">📝 Nueva ausencia registrada</div>
+              <div class="discord-field"><span class="discord-field-label">👤 Miembro:</span><span class="discord-field-value" id="pANombre">--</span></div>
+              <div class="discord-field"><span class="discord-field-label">📌 Estado:</span><span class="discord-field-value" id="pATipo">Ausente</span></div>
+              <div class="discord-field"><span class="discord-field-label">📅 Desde:</span><span class="discord-field-value" id="pAInicio">--</span></div>
+              <div class="discord-field" id="pAFinRow"><span class="discord-field-label">📅 Hasta:</span><span class="discord-field-value" id="pAFin">--</span></div>
+              <div class="discord-field" id="pAMotivoRow" style="display:none"><span class="discord-field-label">📝 Motivo:</span><span class="discord-field-value" id="pAMotivo">--</span></div>
+              <div class="discord-footer">Cartel S2K — Bitácora de ausencias</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>Historial de ausencias</div>
+            <button class="btn btn-danger btn-sm" onclick="clearHistory('ausencias')">Limpiar</button>
+          </div>
+          <div id="ausenciasList"></div>
+        </div>
+      </div>
+
+      <!-- IDs -->
+      <div class="page" id="page-ids">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div>Registrar nuevo ID</div>
+          </div>
+          <form id="idForm" onsubmit="return false">
+            <div class="form-grid">
+              <div class="form-group"><label>ID del jugador</label><input type="number" id="iId" placeholder="Ej: 12345" required min="1"></div>
+              <div class="form-group"><label>Nombre en el servidor</label><input type="text" id="iNombre" placeholder="Ej: tfoo" required></div>
+              <div class="form-group">
+                <label>Rango / Rol</label>
+                <select id="iRango"><option value="Recluta">Recluta</option><option value="Soldado">Soldado</option><option value="Capitán">Capitán</option><option value="Sub-líder">Sub-líder</option><option value="Líder">Líder</option><option value="Fundador">Fundador</option></select>
+              </div>
+              <div class="form-group"><label>Discord (opcional)</label><input type="text" id="iDiscord" placeholder="usuario#0000"></div>
+              <div class="form-group full"><label>Notas adicionales</label><textarea id="iNotas" placeholder="Información extra sobre el miembro..."></textarea></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+              <button type="button" class="btn btn-primary" id="btnId" onclick="sendId()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Registrar y enviar a Discord
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="resetForm('idForm')">Limpiar</button>
+            </div>
+          </form>
+          <div class="preview-box">
+            <div class="preview-label">Vista previa del mensaje en Discord</div>
+            <div class="discord-msg" id="previewId" style="border-left-color:var(--success)">
+              <div class="discord-header"><div class="discord-avatar" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">S2K</div><div><div class="discord-name">S2K Cartel Bot</div><div class="discord-time">Hoy a las --:--</div></div></div>
+              <div class="discord-embed-title" id="pITitle">🆔 Nuevo miembro registrado</div>
+              <div class="discord-field"><span class="discord-field-label">🆔 ID:</span><span class="discord-field-value" id="pIId">--</span></div>
+              <div class="discord-field"><span class="discord-field-label">👤 Nombre:</span><span class="discord-field-value" id="pINombre">--</span></div>
+              <div class="discord-field"><span class="discord-field-label">⭐ Rango:</span><span class="discord-field-value" id="pIRango">Recluta</span></div>
+              <div class="discord-field" id="pIDiscordRow" style="display:none"><span class="discord-field-label">💬 Discord:</span><span class="discord-field-value" id="pIDiscord">--</span></div>
+              <div class="discord-field" id="pINotasRow" style="display:none"><span class="discord-field-label">📝 Notas:</span><span class="discord-field-value" id="pINotas">--</span></div>
+              <div class="discord-footer">Cartel S2K — Registro de identificaciones</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>IDs registrados</div>
+            <button class="btn btn-danger btn-sm" onclick="clearHistory('ids')">Limpiar</button>
+          </div>
+          <div id="idsList"></div>
+        </div>
+      </div>
+
+      <!-- CONFIG -->
+      <div class="page" id="page-bitacoras">
+        <div class="page-header">
+          <div><h2>Bitácoras</h2><p class="page-subtitle">Registra y consulta la actividad del cartel.</p></div>
+          <button class="btn btn-primary" onclick="openLogComposer()">+ Nueva bitácora</button>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-header"><div class="card-title">Nueva bitácora</div><span id="logPermissionHint" class="muted"></span></div>
+          <form id="logForm" onsubmit="return createBitacora(event)" style="display:grid;gap:12px;padding:18px">
+            <input id="logTitle" class="form-input" placeholder="Título de la bitácora" required>
+            <textarea id="logContent" class="form-input" rows="6" placeholder="Escribe lo ocurrido..." required></textarea>
+            <div><button class="btn btn-primary" type="submit">Guardar bitácora</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Historial</div><button class="btn-link" onclick="loadBitacoras()">Actualizar</button></div>
+          <div id="logsList" class="table-wrap"><div class="empty-state-small"><p>Cargando bitácoras...</p></div></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-usuarios">
+        <div class="page-header">
+          <div><h2>Usuarios y permisos</h2><p class="page-subtitle">Administra cuentas, rangos y acceso.</p></div>
+        </div>
+        <div class="dashboard-tables-grid">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Crear usuario</div></div>
+            <form id="userForm" onsubmit="return createUsuario(event)" style="display:grid;gap:10px;padding:18px">
+              <input id="newUsername" class="form-input" placeholder="Usuario" required>
+              <input id="newDisplay" class="form-input" placeholder="Nombre visible" required>
+              <input id="newPassword" class="form-input" type="password" placeholder="Contraseña" required>
+              <input id="newDiscord" class="form-input" placeholder="Discord (opcional)">
+              <select id="newRole" class="form-input" required></select>
+              <button class="btn btn-primary" type="submit">Crear cuenta</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Cuentas</div><button class="btn-link" onclick="loadUsuarios()">Actualizar</button></div>
+            <div id="usersList" class="table-wrap"><div class="empty-state-small"><p>Cargando usuarios...</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-config">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.67 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.67a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>Configuración de webhooks</div>
+          </div>
+          <div style="margin-bottom:24px">
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;margin-bottom:20px">Configura los webhooks de Discord para cada canal. Ve a tu servidor de Discord → Configuración del canal → Integraciones → Webhooks → Copiar URL.</p>
+            <div class="form-group" style="margin-bottom:16px"><label>Webhook para ausencias (canal de bitácora)</label><input type="text" id="whAusencias" placeholder="https://discord.com/api/webhooks/..."></div>
+            <div class="form-group"><label>Webhook para IDs (canal de identificaciones)</label><input type="text" id="whIds" placeholder="https://discord.com/api/webhooks/..."></div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="btn btn-primary" onclick="saveWebhooks()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Guardar configuración
+            </button>
+            <button class="btn btn-secondary" onclick="testWebhooks()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Probar conexión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="modal-overlay" id="configModal">
+  <div class="modal">
+    <div class="modal-header"><h2>Configurar webhooks</h2><button class="modal-close" onclick="closeModal('configModal')">&times;</button></div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:16px"><label>Webhook para ausencias</label><input type="text" id="mWhAusencias" placeholder="https://discord.com/api/webhooks/..."></div>
+      <div class="form-group"><label>Webhook para IDs</label><input type="text" id="mWhIds" placeholder="https://discord.com/api/webhooks/..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('configModal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveModalWebhooks()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
